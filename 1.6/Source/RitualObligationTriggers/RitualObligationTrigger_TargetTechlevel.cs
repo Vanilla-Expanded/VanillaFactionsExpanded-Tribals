@@ -24,6 +24,10 @@ namespace VFETribals
 
         public void RegisterObligation()
         {
+            if (!ModsConfig.IdeologyActive)
+            {
+                return;
+            }
             if (targetTechLevel == TechLevel.Undefined)
             {
                 var props = this.ritual?.sourcePattern?.ritualObligationTriggers?.OfType<RitualObligationTrigger_TargetTechlevel_Props>().FirstOrDefault();
